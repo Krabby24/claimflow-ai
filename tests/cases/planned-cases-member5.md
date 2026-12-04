@@ -47,6 +47,8 @@ Coverage map of the planned categories in `tests/README.md`:
 
 ## T-05 — Memory ablation (with vs without approved memory), revised protocol
 
+> **Executed on 4 December** (Marco/Riccardo). Results: `tests/results/2026-12-04-t05-ab-memory-evaluation.md`. Deviation from the protocol: the Sheet only allows `pending/approved/rejected`, so run A used `pending` instead of `suspended_for_test`.
+
 **Question:** does the approved lesson `MEM-0001` rev 0.2 actually improve the evidence request, or would the agents produce the same answer without it? We measure it; we do not assume it.
 
 ### Design: change one thing only
