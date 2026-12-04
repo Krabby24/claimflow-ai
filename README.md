@@ -1,6 +1,6 @@
 # ClaimFlow AI — DTU Applied AI for Entrepreneurs
 
-**Project status (26 November 2026): Integrated Fleet prototype tested through the human-review request; follow-up ingestion and final Fleet export remain pending.**
+**Project status (4 December 2026): Final Fleet export inspected and integrity-verified. CLM-0014 controlled integrated visual triage and T-05 paired approved-memory test executed. Human-review and policy-draft constraints remain in place.**
 
 ClaimFlow AI is a **human-supervised, multi-agent assistant for synthetic logistics claims** (damage, delay and loss). The project combines LangSmith Fleet agents, the Liquid AI d1.2 System One decision model (including a controlled visual assessment), versioned draft policy checks, Slack human review, Google Sheets operational records, and a supervised Knowledge Factory.
 
@@ -11,13 +11,14 @@ ClaimFlow AI is a **human-supervised, multi-agent assistant for synthetic logist
 - **Fleet Orchestrator + four subagents:** `evidence-collector`, `claim-assessment`, `claim-resolution` (called **Claims Resolution** in the project narrative), and `knowledge-curator`.
 - **Google Sheets:** operational case, shipment, evidence, decision, approved memory, improvement flag and audit records; verified reads/writes. The native Google Sheet, **not an imported Excel file**, is required for the Sheets API.
 - **Google Docs:** retrieved the `demo-v0.1` draft claims-policy document.
-- **Slack:** Fleet posted a `CLM-0004` recommendation to `#claimflow-demo`; the human replied in the thread approving **evidence collection only**. Ingestion of that reply into the decision ledger is **not yet tested**.
+- **Slack:** Fleet posted a `CLM-0004` recommendation to `#claimflow-demo`; the human replied in the thread approving **evidence collection only**. Fleet read the reply, but the Slack author ID was not exposed to the agent; a human verified the reviewer and manually recorded the scoped decision for CLM-0004. Automatic reviewer-verification and persistence remain **not demonstrated**.
 - **Cloudflare Worker custom MCP + Liquid AI d1.2:** real text-only System One and separate visual inference (`CLM-VIS-001`, `EV-VIS-001`) tested. Visual sample was an **unverified internet photograph** and is deliberately excluded from this repository.
 - **Knowledge Factory:** verified `KFL-0001` -> human-approved `MEM-0001` rev `0.2`, stored in Google Sheets; later `claims-resolution` used the retrieved memory while processing a **new** synthetic case, `CLM-0004`.
 - **Schedule:** `ClaimFlow - Pending Evidence Monitor`, Mondays at 09:00 browser-local time, **configured but PAUSED and not execution-tested** to conserve Fleet credits.
-- **End-to-end integration:** `CLM-0004` / `SHP-1004` reached Slack human review, updated `Claims.proposed_action` to `request_more_evidence`, preserved `approval_decision=pending`, and appended verified audit record `AUD-0006`. No external System One call occurred during that run (separately tested earlier).
+- **Controlled integrated visual workflow (4 Dec):** `CLM-0014` processed one synthetic JPEG with Liquid d1.2 visual System One (`image_processed=true`, `probability_yes=0.994457`, **not** an accuracy measurement), posted one TEST human-review request, persisted `request_more_evidence` and `AUD-0008`; approval remains `pending`. See [`CLM-0014 results`](tests/results/2026-12-04-clm0014-integrated-visual.md).
+- **Memory ablation (4 Dec):** in one paired read-only T-05 run, the unapproved (`pending`) procedural memory was excluded while the approved revision was applied; the recommendation was unchanged, but the proposed evidence checklist differed. See [`T-05 results`](tests/results/2026-12-04-t05-ab-memory-evaluation.md). No statistical accuracy benefit established.
 
-Read the detailed status and evidence inventory in [`docs/implementation-status.md`](docs/implementation-status.md). The **Fleet export itself has not yet been downloaded or reviewed**; repository skill files are contributor drafts, not the native Fleet export.
+Read the detailed status and evidence inventory in [`docs/implementation-status.md`](docs/implementation-status.md). The **actual Fleet ZIP (`agent (11).zip`) has been downloaded and reviewed**: 12 files, 40 main tools, four subagents, valid JSON, no drift from previous export. See [`final export verification`](fleet/EXPORT_VERIFICATION_2026-12-04.md). The original ZIP is **not published** in this public repository because it contains workspace and connection identifiers; keep the original for the controlled course submission. Repository skill files remain distinct from the native Fleet export.
 
 ## Process flow
 
@@ -39,7 +40,7 @@ flowchart LR
     G -->|No| Q
 ```
 
-**Important:** this diagram illustrates the *intended whole lifecycle*. The Slack operator reply was observed, but its downstream ingestion and final status update remain to be demonstrated. Schedules are paused. No compensation automation exists.
+**Important:** this diagram illustrates the *intended whole lifecycle*. The Slack operator reply was observed and its narrowly scoped decision was recorded manually; fully automated reviewer identity verification and customer follow-up remain untested. The weekly schedule was reported paused in the Fleet UI, though the exported config alone does not establish its live per-schedule status. No compensation automation exists.
 
 ## Repository guide
 
@@ -50,10 +51,13 @@ flowchart LR
 | [`docs/integrations-and-deployment.md`](docs/integrations-and-deployment.md) | Connections, Worker, KV, permissions and safe deployment |
 | [`docs/implementation-status.md`](docs/implementation-status.md) | Evidence-based implementation status |
 | [`docs/demo-script.md`](docs/demo-script.md) | Low-credit, accurate demo narration and pending checks |
-| [`tests/results/2026-11-26-fleet-verified.md`](tests/results/2026-11-26-fleet-verified.md) | Observed integration-test results and limits |
+| [`tests/results/2026-11-26-fleet-verified.md`](tests/results/2026-11-26-fleet-verified.md) | Early integration-test results and limits |
+| [`tests/results/2026-12-04-clm0014-integrated-visual.md`](tests/results/2026-12-04-clm0014-integrated-visual.md) | Integrated visual tool call, human-review gate, persistence and audit |
+| [`tests/results/2026-12-04-t05-ab-memory-evaluation.md`](tests/results/2026-12-04-t05-ab-memory-evaluation.md) | Paired memory-gating evaluation and limits |
+| [`fleet/EXPORT_VERIFICATION_2026-12-04.md`](fleet/EXPORT_VERIFICATION_2026-12-04.md) | Direct inspection and checksum of actual Fleet export |
 | [`worker/`](worker/) | Reviewed copy of deployed-style Cloudflare MCP Worker source, **no credentials or third-party image** |
 | [`skills/`](skills/) | Team-maintained skill drafts, **not automatically deployed to Fleet** |
-| [`fleet/`](fleet/) | Destination for the verified Fleet ZIP after it is actually exported |
+| [`fleet/`](fleet/) | Final export manifest and evidence. Original Fleet ZIP retained outside public GitHub for submission |
 | [`docs/reference/`](docs/reference/) | Project context and original team role/deadline plan |
 | [`pitch/`](pitch/) and [`one-pagers/`](one-pagers/) | Group deliverables |
 
