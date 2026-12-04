@@ -1,6 +1,6 @@
 # ClaimFlow AI — Knowledge Factory and learning loop
 
-**Owner:** Marc Pujol (s262005), Member 5 · **Version:** 4 December 2026 (first version 1 December)  
+**Owner:** Marc Pujol (s262005), Member 5 · **Version:** final, 4 December 2026 (first version 1 December)  
 **Sources:** native Google Sheet `ClaimFlow AI - Operational Database` (tabs `Decisions`, `Knowledge_Flags`, `Case_Memory`, `Audit_Log`), `tests/results/2026-11-26-fleet-verified.md`, Master Context v2.0 §9.
 
 ## 1. Three layers that must not be mixed
@@ -40,6 +40,17 @@ flowchart LR
 | 7. Human approval | 26 Nov 00:28 | `MEM-0001` rev 0.2, `AUD-0003`–`AUD-0005` | Human approved it **as procedural demo memory only**. `deployed_revision` left empty: policy and SKILL.md untouched. |
 | 8. Reuse | 26 Nov 16:29 | `CLM-0004`, `AUD-0006` | A separate execution read `MEM-0001` from Sheets; Claims Resolution used it to request exactly the four missing items. |
 
+### Update 4 December: reuse and gating
+
+| Run | Memory status | Used? | Effect |
+| --- | --- | --- | --- |
+| CLM-0004 (26 Nov) | approved | yes | asked for exactly the 4 missing items |
+| CLM-0014 (4 Dec) | approved | yes (cited in AUD-0008) | asked for the 3 missing items, did not re-request the photo already received |
+| T-05A (4 Dec) | pending | **no** (correctly excluded) | 1 item firmly requested |
+| T-05B (4 Dec) | approved | yes | 4-item checklist |
+
+The rule "only use memory with `approval_status = approved`" is written in the coordinator's SKILL.md and held in both T-05 runs. This is the governance step that separates our loop from a curator that edits knowledge on its own.
+
 ## 3. Governance rules built into the loop
 
 1. **The Curator cannot approve its own proposal.** `approval_status` is set only after a human decision, which is logged in `Audit_Log` (`AUD-0003`).
@@ -54,7 +65,7 @@ flowchart LR
 - **Not fine-tuning or training.** Model weights never change. "Learning" means a governed text lesson is retrieved at run time.
 - **Not autonomous self-improvement.** The Curator proposes and a human approves. Nothing deploys itself.
 - **Not a benchmark.** The evidence is 4 synthetic fixtures plus 1 reuse case. RT-1..4 v0.1 were simulated reasoning, and v0.2 was run at subagent level with the candidate supplied in the prompt.
-- **Causal benefit not yet shown.** CLM-0004 proves the memory was *read and used*, not that the result is better than without it. T-05 tests this: two identical claims, one with MEM-0001 suspended and one with it approved, scored against a rubric fixed in advance (`tests/cases/planned-cases-member5.md`).
+- **Benefit shown only in one pair.** T-05 (4 Dec) ran two identical claims. With MEM-0001 `pending` the agents ignored it and firmly asked for one item; with it `approved` they cited it and asked for the full four-item checklist. The decision (`request_more_evidence`) was the same in both. This supports governed use and a more specific request, but n = 1 and the arms were not blind, so it is not a proven accuracy gain (`tests/results/2026-12-04-t05-ab-memory-evaluation.md`).
 - **One lesson only.** Retrieval is a full read of a one-row table. With hundreds of lessons, retrieval needs filtering by `applies_to`/claim type and a check for conflicts between lessons.
 - **Approver identity is weak.** Approvals come from the shared group account, not a verified individual reviewer.
 - **The feedback channel is only half automatic.** For CLM-0004, Fleet read the human approval in Slack but could not get the reviewer's member ID. A person verified the identity (`U0CL9519Y5Q`) and wrote `DEC-CLM0004-EVID-001` and `AUD-0007` by hand on 1 December. So the loop does close, but a person still has to check who approved before anything is stored.
