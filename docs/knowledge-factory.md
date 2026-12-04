@@ -1,6 +1,6 @@
 # ClaimFlow AI — Knowledge Factory and learning loop
 
-**Owner:** Marc Pujol (s262005), Member 5 · **Date:** 1 December 2026  
+**Owner:** Marc Pujol (s262005), Member 5 · **Version:** 4 December 2026 (first version 1 December)  
 **Sources:** native Google Sheet `ClaimFlow AI - Operational Database` (tabs `Decisions`, `Knowledge_Flags`, `Case_Memory`, `Audit_Log`), `tests/results/2026-11-26-fleet-verified.md`, Master Context v2.0 §9.
 
 ## 1. Three layers that must not be mixed
@@ -54,10 +54,10 @@ flowchart LR
 - **Not fine-tuning or training.** Model weights never change. "Learning" means a governed text lesson is retrieved at run time.
 - **Not autonomous self-improvement.** The Curator proposes and a human approves. Nothing deploys itself.
 - **Not a benchmark.** The evidence is 4 synthetic fixtures plus 1 reuse case. RT-1..4 v0.1 were simulated reasoning, and v0.2 was run at subagent level with the candidate supplied in the prompt.
-- **Causal benefit not yet shown.** CLM-0004 proves the memory was *read and used*, not that the result is better than without it. That needs T-05 (ablation).
+- **Causal benefit not yet shown.** CLM-0004 proves the memory was *read and used*, not that the result is better than without it. T-05 tests this: two identical claims, one with MEM-0001 suspended and one with it approved, scored against a rubric fixed in advance (`tests/cases/planned-cases-member5.md`).
 - **One lesson only.** Retrieval is a full read of a one-row table. With hundreds of lessons, retrieval needs filtering by `applies_to`/claim type and a check for conflicts between lessons.
 - **Approver identity is weak.** Approvals come from the shared group account, not a verified individual reviewer.
-- **The feedback channel is half-closed.** The Slack approval for CLM-0004 has not been ingested, so the loop does not yet start automatically from Slack replies.
+- **The feedback channel is only half automatic.** For CLM-0004, Fleet read the human approval in Slack but could not get the reviewer's member ID. A person verified the identity (`U0CL9519Y5Q`) and wrote `DEC-CLM0004-EVID-001` and `AUD-0007` by hand on 1 December. So the loop does close, but a person still has to check who approved before anything is stored.
 
 ## 5. Why this matters for the business case (moat)
 
