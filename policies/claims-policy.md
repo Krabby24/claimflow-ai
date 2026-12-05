@@ -104,4 +104,4 @@ Keep the configured monitoring schedule paused during this review. A GitHub edit
 - Runtime adoption: **Not performed by this contribution**.
 - New test executions: **None**.
 
-Companion proposals: [Slack interaction flows](../docs/slack-interaction-flows.md) and [resolution scenarios](../tests/cases/resolution-scenarios-member4.md).
+Companion proposals: [Slack interaction flows](../docs/slack-interaction-flows.md) and [resolution scenarios](../docs/resolution-scenarios-member4.md).
