@@ -137,4 +137,4 @@ Distinguish source account from a verified individual. Capture the reviewed acti
 
 David reviews wording; Juan checks source/evidence statements; Marc checks the expected/observed distinction; Marco/Riccardo verify feasible triggers, reviewer checks and writes.
 
-Use [the companion scenarios](../tests/cases/resolution-scenarios-member4.md) before any controlled demo. Until a run is observed, all message templates and flows remain **proposed**.
+Use [the companion scenarios](../docs/resolution-scenarios-member4.md) before any controlled demo. Until a run is observed, all message templates and flows remain **proposed**.
