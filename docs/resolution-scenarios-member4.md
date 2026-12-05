@@ -3,7 +3,7 @@
 Owner: David. Reviewers: Juan (fixtures), Marc (evaluation), Marco/Riccardo (runtime).
 Status: **Proposed; every scenario below is NOT RUN**.
 Target policy: [demo-v0.2, David proposal 1](../policies/claims-policy.md).
-Companion: [Slack flows](../../docs/slack-interaction-flows.md).
+Companion: [Slack flows](../docs/slack-interaction-flows.md).
 
 These are test specifications, not Fleet traces, live Sheet rows or measured results. Cases citing existing CLM/T identifiers refer to repository matrix descriptions reviewed on 4 December 2026; the underlying Drive attachments were not inspected for this contribution. Juan must confirm the actual packet before those cases are scored.
 
