@@ -1,7 +1,7 @@
 # ClaimFlow AI - Slack interaction flows
 
 Owner: David, Member 4. Status: **Proposed for team review; not deployed or executed**.
-Policy basis: [demo-v0.2, David proposal 1](../policies/synthetic-claims-policy.md).
+Policy basis: [demo-v0.2, David proposal 1](../policies/claims-policy.md).
 
 ## 1. Purpose and channels
 
